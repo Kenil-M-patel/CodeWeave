@@ -37,20 +37,26 @@ export class AnalysisOrchestrator {
       const completedAt = new Date();
       const durationMs = completedAt.getTime() - startedAt.getTime();
 
+      const totalFilesDiscovered = context.scanResult?.files.length ?? 0;
+      const totalFilesAnalyzed = context.staticAnalysisResult?.totalFilesAnalyzed ?? 0;
+      const totalSymbolsIndexed = context.staticAnalysisResult?.totalDeclarations ?? 0;
+
       const result: AnalysisResult = {
         runId,
         status: 'completed',
         request: options,
         diagnostics: context.diagnostics,
+        scan: context.scanResult,
+        staticAnalysis: context.staticAnalysisResult,
         summary: {
           runId,
           status: 'completed',
           startedAt,
           completedAt,
           durationMs,
-          totalFilesDiscovered: 0,
-          totalFilesAnalyzed: 0,
-          totalSymbolsIndexed: 0,
+          totalFilesDiscovered,
+          totalFilesAnalyzed,
+          totalSymbolsIndexed,
           totalGraphNodes: 0,
           totalGraphEdges: 0
         }

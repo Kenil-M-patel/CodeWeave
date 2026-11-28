@@ -1,2 +1,2 @@
-export * from './parser-adapter';
-export * from './language-registry';
+export * from './parser-adapter.ts';
+export * from './language-registry.ts';

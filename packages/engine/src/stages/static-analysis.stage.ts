@@ -1,7 +1,7 @@
-import type { PipelineStage } from '../pipeline/pipeline-stage';
-import type { AnalysisContext } from '../contracts/analysis-context';
-import type { StaticAnalyzer } from '../capabilities/static-analysis/static-analyzer';
-import type { ScanResult } from '../capabilities/repository-scanner/scanner.types';
+import type { PipelineStage } from '../pipeline/pipeline-stage.ts';
+import type { AnalysisContext } from '../contracts/analysis-context.ts';
+import type { StaticAnalyzer } from '../capabilities/static-analysis/static-analyzer.ts';
+import type { ScanResult } from '../capabilities/repository-scanner/scanner.types.ts';
 
 export class StaticAnalysisStage implements PipelineStage {
   readonly id = 'static-analysis';
@@ -13,6 +13,22 @@ export class StaticAnalysisStage implements PipelineStage {
   async execute(context: AnalysisContext): Promise<void> {
     const scan = context.scanResult as ScanResult | undefined;
     const files = scan?.files ?? [];
-    context.staticAnalysisResult = await this.analyzer.analyzeFiles(files, context.signal);
+
+    const result = await this.analyzer.analyzeFiles(files, context.signal);
+    context.staticAnalysisResult = result;
+
+    // Forward any static analysis diagnostics to the global analysis context
+    if (result.diagnostics.length > 0) {
+      for (const diag of result.diagnostics) {
+        context.diagnostics.push({
+          stageId: this.id,
+          code: 'STATIC_ANALYSIS_DIAGNOSTIC',
+          message: diag.message,
+          severity: diag.severity,
+          filePath: diag.filePath
+        });
+      }
+    }
   }
 }
+

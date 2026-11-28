@@ -20,6 +20,22 @@ describe('Engine Integration (Scan Stage Live)', () => {
     expect(events).toContain('stage:completed');
     expect(events).toContain('analysis:completed');
 
+    // Verify Repository Scan results
+    expect(result.scan).toBeDefined();
+    expect(result.scan?.files.length).toBeGreaterThan(0);
+    expect(result.summary.totalFilesDiscovered).toBeGreaterThan(0);
+
+    // Verify Static Analysis capability results wired through Stage
+    expect(result.staticAnalysis).toBeDefined();
+    expect(result.staticAnalysis?.facts).toBeDefined();
+    expect(result.summary.totalFilesAnalyzed).toBeGreaterThan(0);
+    expect(result.summary.totalSymbolsIndexed).toBeGreaterThan(0);
+
+    // Verify facts for an engine source file (e.g., scanner.ts or static-analyzer.ts)
+    const analyzedPaths = Array.from(result.staticAnalysis!.facts.keys());
+    expect(analyzedPaths.some((p) => p.includes('static-analyzer.ts') || p.includes('scanner.ts'))).toBe(true);
+
     await engine.dispose();
   });
 });
+

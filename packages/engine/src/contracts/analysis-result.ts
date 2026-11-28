@@ -22,4 +22,6 @@ export interface AnalysisResult {
   summary: AnalysisSummary;
   request: AnalysisOptions;
   diagnostics: AnalysisDiagnostic[];
+  scan?: import('../capabilities/repository-scanner/scanner.types.ts').ScanResult;
+  staticAnalysis?: import('../capabilities/static-analysis/static-analysis.types.ts').StaticAnalysisResult;
 }
