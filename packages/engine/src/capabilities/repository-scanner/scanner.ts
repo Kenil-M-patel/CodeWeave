@@ -1,14 +1,32 @@
-import type { ScanResult, ScannerConfig } from './scanner.types';
+import * as path from 'node:path';
+import type { ScanResult, ScannerConfig } from './scanner.types.ts';
+import { RepositoryValidator } from './repository-validator.ts';
 
 export class RepositoryScanner {
-  constructor(private config?: ScannerConfig) {}
+  private config?: ScannerConfig;
+  private validator: RepositoryValidator;
+
+  constructor(
+    config?: ScannerConfig,
+    validator?: RepositoryValidator
+  ) {
+    this.config = config;
+    this.validator = validator ?? new RepositoryValidator();
+  }
 
   async scan(repositoryPath: string, signal?: AbortSignal): Promise<ScanResult> {
-    // Structure placeholder: orchestrates validator, discovery, ignore filter, metadata collector, workspace detector
+    const validation = await this.validator.validate(repositoryPath);
+    if (!validation.valid) {
+      throw new Error(validation.error);
+    }
+
+    const canonicalRoot = validation.normalizedPath;
+    const repoName = path.basename(canonicalRoot);
+
     return {
       repository: {
-        rootPath: repositoryPath,
-        name: 'placeholder',
+        rootPath: canonicalRoot,
+        name: repoName,
         isMonorepo: false
       },
       files: [],

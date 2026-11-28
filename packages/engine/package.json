@@ -1,6 +1,7 @@
 {
   "name": "@repo/engine",
   "version": "0.1.0",
+  "type": "module",
   "private": true,
   "description": "Unified AI Codebase Intelligence Engine coordinating analysis capabilities",
   "main": "./src/index.ts",
@@ -12,11 +13,13 @@
   },
   "scripts": {
     "check-types": "tsc --noEmit",
-    "test": "echo \"Tests pending implementation\" && exit 0"
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "@types/node": "26.4.1",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2"
   }
 }

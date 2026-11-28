@@ -5,13 +5,17 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
+    "test": "vitest run",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
+    "@types/supertest": "^7.2.1",
     "prettier": "3.9.6",
+    "supertest": "^7.3.2",
     "turbo": "^2.11.13",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.25.0",
   "engines": {
