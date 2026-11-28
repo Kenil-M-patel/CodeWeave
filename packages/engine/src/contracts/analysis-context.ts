@@ -1,5 +1,7 @@
-import type { AnalysisOptions } from './analysis-request';
-import type { AnalysisDiagnostic } from './diagnostics';
+import type { AnalysisOptions } from './analysis-request.ts';
+import type { AnalysisDiagnostic } from './diagnostics.ts';
+import type { ScanResult } from '../capabilities/repository-scanner/scanner.types.ts';
+import type { StaticAnalysisResult } from '../capabilities/static-analysis/static-analysis.types.ts';
 
 export interface StageState {
   stageId: string;
@@ -20,8 +22,8 @@ export interface AnalysisContext {
   diagnostics: AnalysisDiagnostic[];
 
   // Data artifacts produced by capabilities
-  scanResult?: unknown;
-  staticAnalysisResult?: unknown;
+  scanResult?: ScanResult;
+  staticAnalysisResult?: StaticAnalysisResult;
   symbolResolutionResult?: unknown;
   frameworkAdapterResult?: unknown;
   executionFlowResult?: unknown;
