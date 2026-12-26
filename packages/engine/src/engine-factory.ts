@@ -77,5 +77,19 @@ export function createEngine(config?: EngineConfig): Engine {
   const pipeline = new AnalysisPipeline(stages, stageRunner);
   const orchestrator = new AnalysisOrchestrator(mergedConfig, pipeline, reporter);
 
-  return new Engine(orchestrator, reporter, graphEngine, retriever);
+  return new Engine(orchestrator, reporter, scanner, graphEngine, retriever);
 }
+
+/**
+ * Standalone convenience function to run only the Repository Scanner
+ * without needing to configure or instantiate a full Engine pipeline.
+ */
+export async function scanRepository(
+  repositoryPath: string,
+  config?: import('./capabilities/repository-scanner/scanner.types').ScannerConfig,
+  signal?: AbortSignal
+): Promise<import('./capabilities/repository-scanner/scanner.types').ScanResult> {
+  const scanner = new RepositoryScanner(config);
+  return scanner.scan(repositoryPath, signal);
+}
+
